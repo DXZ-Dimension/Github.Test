@@ -50,33 +50,47 @@ const targetRotation = new THREE.Quaternion();
 const displayRotation = new THREE.Quaternion();
 const rotationAngles = { x: 0, y: 0, z: 0 };
 const readout = document.querySelector('#orientation-readout');
-const axisVectors = {
-  x: new THREE.Vector3(1, 0, 0),
-  y: new THREE.Vector3(0, 1, 0),
-  z: new THREE.Vector3(0, 0, 1),
-};
 
 function updateReadout() {
   readout.innerHTML = `X <b>${rotationAngles.x}°</b><i></i> Y <b>${rotationAngles.y}°</b><i></i> Z <b>${rotationAngles.z}°</b>`;
+  Object.entries(rotationAngles).forEach(([axis, angle]) => {
+    document.querySelector(`#rotation-${axis}`).value = String(angle);
+    document.querySelector(`#rotation-${axis}-value`).textContent = `${angle}°`;
+  });
 }
+
+function applyRotation() {
+  const euler = new THREE.Euler(
+    THREE.MathUtils.degToRad(rotationAngles.x),
+    THREE.MathUtils.degToRad(rotationAngles.y),
+    THREE.MathUtils.degToRad(rotationAngles.z),
+    'XYZ',
+  );
+  targetRotation.setFromEuler(euler);
+  updateReadout();
+}
+
+document.querySelectorAll('.rotation-slider').forEach((slider) => {
+  slider.addEventListener('input', () => {
+    rotationAngles[slider.dataset.axis] = Number(slider.value);
+    applyRotation();
+  });
+});
 
 document.querySelectorAll('.turn-button').forEach((button) => {
   button.addEventListener('click', () => {
     const axis = button.dataset.axis;
     const direction = Number(button.dataset.direction);
-    const turn = new THREE.Quaternion().setFromAxisAngle(axisVectors[axis], direction * Math.PI / 2);
-    targetRotation.premultiply(turn);
     rotationAngles[axis] = (rotationAngles[axis] + direction * 90 + 360) % 360;
-    updateReadout();
+    applyRotation();
   });
 });
 
 document.querySelector('#reset-button').addEventListener('click', () => {
-  targetRotation.identity();
   rotationAngles.x = 0;
   rotationAngles.y = 0;
   rotationAngles.z = 0;
-  updateReadout();
+  applyRotation();
 });
 
 function resize() {
