@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f1eb" />
+    <title>Cube Turntable</title>
+    <link rel="stylesheet" href="./UI/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Cube Turntable home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>OBJECT STUDY <span class="wordmark-light">/ 001</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> INTERACTIVE MODEL</div>
+      </header>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A LITTLE SPACE TO TURN THINGS OVER</p>
+          <h1 id="page-title">The cube<span class="title-period">.</span></h1>
+          <p class="intro-copy">A simple study in form, color, and orientation.</p>
+        </div>
+
+        <div class="stage-layout">
+          <div class="stage" aria-label="Interactive 3D cube">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div id="cube-view" class="cube-view"></div>
+            <div class="stage-caption"><span>FIG. 01</span><span>ISOMETRIC STUDY</span></div>
+            <div class="axis-key" aria-hidden="true"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div>
+          </div>
+
+          <aside class="controls" aria-label="Cube rotation controls">
+            <div class="controls-heading">
+              <div>
+                <p class="eyebrow">TRANSFORM</p>
+                <h2>Turn the form</h2>
+              </div>
+              <span class="step-badge">90°</span>
+            </div>
+
+            <div class="axis-control">
+              <div class="axis-label"><span class="axis-dot axis-dot-x"></span><span>Rotation X</span></div>
+              <div class="button-pair">
+                <button class="turn-button" type="button" data-axis="x" data-direction="-1" aria-label="Rotate around X axis counterclockwise">−</button>
+                <button class="turn-button" type="button" data-axis="x" data-direction="1" aria-label="Rotate around X axis clockwise">+</button>
+              </div>
+            </div>
+            <div class="axis-control">
+              <div class="axis-label"><span class="axis-dot axis-dot-y"></span><span>Rotation Y</span></div>
+              <div class="button-pair">
+                <button class="turn-button" type="button" data-axis="y" data-direction="-1" aria-label="Rotate around Y axis counterclockwise">−</button>
+                <button class="turn-button" type="button" data-axis="y" data-direction="1" aria-label="Rotate around Y axis clockwise">+</button>
+              </div>
+            </div>
+            <div class="axis-control">
+              <div class="axis-label"><span class="axis-dot axis-dot-z"></span><span>Rotation Z</span></div>
+              <div class="button-pair">
+                <button class="turn-button" type="button" data-axis="z" data-direction="-1" aria-label="Rotate around Z axis counterclockwise">−</button>
+                <button class="turn-button" type="button" data-axis="z" data-direction="1" aria-label="Rotate around Z axis clockwise">+</button>
+              </div>
+            </div>
+
+            <button id="reset-button" class="reset-button" type="button">
+              <span class="reset-icon" aria-hidden="true">↺</span> Reset orientation
+            </button>
+            <p class="control-hint">Each turn is a quarter rotation.</p>
+          </aside>
+        </div>
+
+        <footer class="statusbar">
+          <span class="status-label"><span class="live-dot"></span> MODEL READY</span>
+          <span class="orientation" id="orientation-readout">X <b>0°</b><i></i> Y <b>0°</b><i></i> Z <b>0°</b></span>
+          <span class="footer-note">THREE-DIMENSIONAL OBJECT / 2026</span>
+        </footer>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+    <script defer src="./Scripts/main.js"></script>
+  </body>
+</html>
