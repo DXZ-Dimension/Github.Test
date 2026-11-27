@@ -21,7 +21,7 @@ keyLight.position.set(-4, 7, 6);
 keyLight.castShadow = true;
 scene.add(keyLight);
 
-const colors = ['#e5a84b', '#e95f48', '#467b68', '#e5e0d4', '#537b9f', '#d2c8b3'];
+const colors = ['#1e3a8a', '#1e3a8a', '#1e3a8a', '#1e3a8a', '#1e3a8a', '#1e3a8a'];
 const materials = colors.map((color) => new THREE.MeshStandardMaterial({
   color,
   roughness: 0.48,
