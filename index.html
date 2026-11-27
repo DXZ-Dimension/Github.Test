@@ -38,25 +38,37 @@
                 <p class="eyebrow">TRANSFORM</p>
                 <h2>Turn the form</h2>
               </div>
-              <span class="step-badge">90°</span>
+              <span class="step-badge">1°</span>
             </div>
 
             <div class="axis-control">
-              <div class="axis-label"><span class="axis-dot axis-dot-x"></span><span>Rotation X</span></div>
+              <div class="axis-control-heading">
+                <label class="axis-label" for="rotation-x"><span class="axis-dot axis-dot-x"></span><span>Rotation X</span></label>
+                <output class="axis-value" id="rotation-x-value" for="rotation-x">0°</output>
+              </div>
+              <input class="rotation-slider" id="rotation-x" type="range" min="0" max="360" step="1" value="0" data-axis="x" aria-label="Rotation X in degrees" />
               <div class="button-pair">
                 <button class="turn-button" type="button" data-axis="x" data-direction="-1" aria-label="Rotate around X axis counterclockwise">−</button>
                 <button class="turn-button" type="button" data-axis="x" data-direction="1" aria-label="Rotate around X axis clockwise">+</button>
               </div>
             </div>
             <div class="axis-control">
-              <div class="axis-label"><span class="axis-dot axis-dot-y"></span><span>Rotation Y</span></div>
+              <div class="axis-control-heading">
+                <label class="axis-label" for="rotation-y"><span class="axis-dot axis-dot-y"></span><span>Rotation Y</span></label>
+                <output class="axis-value" id="rotation-y-value" for="rotation-y">0°</output>
+              </div>
+              <input class="rotation-slider" id="rotation-y" type="range" min="0" max="360" step="1" value="0" data-axis="y" aria-label="Rotation Y in degrees" />
               <div class="button-pair">
                 <button class="turn-button" type="button" data-axis="y" data-direction="-1" aria-label="Rotate around Y axis counterclockwise">−</button>
                 <button class="turn-button" type="button" data-axis="y" data-direction="1" aria-label="Rotate around Y axis clockwise">+</button>
               </div>
             </div>
             <div class="axis-control">
-              <div class="axis-label"><span class="axis-dot axis-dot-z"></span><span>Rotation Z</span></div>
+              <div class="axis-control-heading">
+                <label class="axis-label" for="rotation-z"><span class="axis-dot axis-dot-z"></span><span>Rotation Z</span></label>
+                <output class="axis-value" id="rotation-z-value" for="rotation-z">0°</output>
+              </div>
+              <input class="rotation-slider" id="rotation-z" type="range" min="0" max="360" step="1" value="0" data-axis="z" aria-label="Rotation Z in degrees" />
               <div class="button-pair">
                 <button class="turn-button" type="button" data-axis="z" data-direction="-1" aria-label="Rotate around Z axis counterclockwise">−</button>
                 <button class="turn-button" type="button" data-axis="z" data-direction="1" aria-label="Rotate around Z axis clockwise">+</button>
@@ -66,7 +78,7 @@
             <button id="reset-button" class="reset-button" type="button">
               <span class="reset-icon" aria-hidden="true">↺</span> Reset orientation
             </button>
-            <p class="control-hint">Each turn is a quarter rotation.</p>
+            <p class="control-hint">Quarter turns with ± buttons.</p>
           </aside>
         </div>
 
